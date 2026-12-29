@@ -11,6 +11,8 @@ Test an AI agent before your users do. This repo runs a fixed set of eval cases 
 | Stack | AWS CDK v2, TypeScript, Node.js 24, arm64 Lambda |
 | License | MIT-0 |
 
+> Status (2026-12-29): verified locally in stub mode — tests, stub evals and `cdk synth` pass. Not yet live-deployed; see "What this repo doesn't do" below.
+
 ## Architecture
 
 ![GitHub Actions runs evals in CI. AgentCore scores sampled live sessions with Lambda and a judge.](docs/architecture.png)
@@ -59,7 +61,7 @@ npm run evals     # only the eval suite; the report lands in reports/eval-stub.m
 npm run mutate    # breaks 16 safeguards one at a time and checks that a test catches each
 ```
 
-In stub mode, the `refund-partial` case fails one trial out of three on purpose. Its third script wraps the JSON answer in a Markdown code fence, a common real-model slip. The suite still passes at 23 of 24 trials (95.8%), because that case isn't critical and its baseline is 2 of 3.
+In stub mode, the `refund-partial` case fails one trial out of three on purpose. Its third script wraps the JSON answer in a Markdown code fence, a common real-model slip. The suite still passes at 23 of 24 trials (95.8%), because that case isn't critical and its baseline is 2 of 3. A [sample stub eval report](docs/sample-eval-report-stub.md) from a local run is committed so you can see the output format without running anything.
 
 ### Live mode
 
@@ -118,3 +120,7 @@ The config starts `DISABLED`, because online evaluation bills per evaluation. Tu
 ## Clean up
 
 Run `npx cdk destroy`. It removes the evaluators, the online config, the function, its log group and the role. The results log groups that AgentCore Evaluations creates under `/aws/bedrock-agentcore/evaluations/` stay. Delete them in the CloudWatch console if you don't need them.
+
+---
+
+Built by [Rahul Ladumor](https://rahulladumor.com) as part of [InfraTales](https://github.com/InfraTales) — production AI and AWS engineering, written up at [rahulladumor.com](https://rahulladumor.com).
